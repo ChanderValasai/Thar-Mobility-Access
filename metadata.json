@@ -1,0 +1,6 @@
+{
+  "name": "Thar Air Access — SRS & SDS Specification Suite",
+  "description": "Complete Software Requirements Specification (SRS) and Software Design Specification (SDS) documentation portal and PDF generator for the Thar Air Access aviation charter aggregation and group travel management platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

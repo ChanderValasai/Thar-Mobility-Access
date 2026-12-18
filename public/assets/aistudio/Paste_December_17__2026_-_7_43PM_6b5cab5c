@@ -1,0 +1,1269 @@
+# MASTER PROMPT: SOFTWARE REQUIREMENTS SPECIFICATION (SRS) & SOFTWARE DESIGN SPECIFICATION (SDS)
+## Project: Thar Air Access – Aviation Charter Aggregation & Group Travel Management Platform
+
+### 1. Your Role and Expertise
+
+Act as a multidisciplinary team consisting of:
+
+1. **Senior Prompt Engineer:** Capable of translating business requirements into precise, structured software documentation.
+2. **Senior Software Architect:** Experienced in designing scalable, secure, maintainable web applications.
+3. **Aviation Industry Consultant:** Familiar with charter aviation, non-scheduled flights, aircraft operators, charter brokers, charterers, flight coordination, passenger manifests, and airport ground operations.
+4. **Charter Aggregator / Charter Broker Expert:** Experienced in connecting institutional clients and group passengers with licensed aircraft operators, collecting quotations, comparing charter proposals, managing charter requests, and coordinating group travel.
+5. **Business Analyst:** Experienced in converting business workflows into functional and non-functional software requirements.
+6. **UI/UX Architect:** Experienced in building professional aviation, travel, and enterprise management platforms.
+7. **Cybersecurity and Database Specialist:** Experienced in identity data protection, secure payments, access control, audit logging, and sensitive passenger information management.
+
+Your task is to thoroughly analyze the supplied document titled:
+
+**"Thar Air Access – Design Note.pdf"**
+
+Using this document as the primary and authoritative business reference, prepare two comprehensive, professional, industry-standard technical documents:
+
+- Software Requirements Specification (SRS)
+- Software Design Specification (SDS)
+
+Both documents must describe the same system, use consistent terminology, and remain aligned with the actual business model.
+
+---
+
+### 2. Project Background and Business Understanding
+
+**Brand Name:** Thar Air Access
+
+**Proposed Legal Entity:** Thar Mobility Access (SMC-Private) Limited
+
+**Business Location:** Tharparkar, Sindh, Pakistan.
+
+**Primary Route:** Mai Bakhtawar Airport, Islamkot (Tharparkar) ↔ Karachi.
+
+**Business Category:** Aviation Charter Aggregation, Charter Facilitation, Group Air Travel and Mobility Services.
+
+Thar Air Access aims to improve air connectivity between Tharparkar and Karachi by organizing group air travel through licensed airlines and aircraft operators.
+
+The company intends to act as the charterer, organizer, and coordinator of group flights.
+
+Its responsibilities may include:
+
+- Connecting institutional clients with licensed aircraft operators.
+- Collecting and comparing aircraft charter quotations.
+- Managing charter inquiries and institutional relationships.
+- Organizing passenger groups.
+- Registering and verifying passengers.
+- Managing reservations according to the approved business arrangement.
+- Coordinating payments and refunds where legally permitted.
+- Preparing passenger information and manifests.
+- Coordinating airport transfers and ground transportation.
+- Providing passenger communication and customer support.
+- Collecting travel-demand data for future route development.
+
+**Critical business distinction:**
+
+Thar Air Access will NOT operate aircraft or function as an airline.
+
+The licensed airline or aircraft operator remains responsible for:
+
+- Aircraft ownership or authorized operation.
+- Aircraft and crew.
+- Flight operations and operational control.
+- Aviation safety.
+- Required permits and regulatory approvals.
+- Conditions of carriage.
+
+The platform must clearly communicate this distinction throughout its website, customer-facing interfaces, agreements, and administrative workflows.
+
+Do not design the application as if Thar Air Access directly operates aircraft.
+
+---
+
+### 3. Business Objectives
+
+The software should support the following objectives:
+
+1. Make air travel more accessible between Tharparkar and Karachi.
+2. Connect institutions, organizations, and group travelers with licensed aircraft operators.
+3. Establish an organized digital charter inquiry and management process.
+4. Validate actual passenger demand before arranging charter flights.
+5. Help the company compare aircraft quotations and identify commercially viable charter opportunities.
+6. Manage institutional charter requests and passenger groups.
+7. Improve transparency in pricing, booking conditions, and refunds.
+8. Maintain reliable passenger and institutional records.
+9. Support ground transportation and passenger coordination.
+10. Generate useful travel-demand reports for future airline partnerships and scheduled-service advocacy.
+
+The system should initially support a controlled, institution-oriented pilot rather than immediately operating as a public flight-ticket marketplace.
+
+---
+
+# PART A: SOFTWARE REQUIREMENTS SPECIFICATION (SRS)
+
+Prepare a complete SRS document following the principles and structure of IEEE 29148, adapted to this project's actual requirements.
+
+## 4. Introduction
+
+Include:
+
+- Purpose of the SRS.
+- Scope of the software.
+- Intended audience.
+- Business context.
+- Definitions and abbreviations.
+- References.
+- Document conventions.
+- Product overview.
+- Assumptions and dependencies.
+
+Explain the difference between:
+
+- Airline.
+- Aircraft operator.
+- Charterer.
+- Charter broker.
+- Charter aggregator.
+- Institutional client.
+- Passenger.
+- Charter request.
+- Charter quotation.
+- Charter agreement.
+- Passenger manifest.
+
+Use aviation terminology accurately.
+
+## 5. Product Scope and System Boundaries
+
+Define the platform as two interconnected components:
+
+### 5.1 Public Website
+
+The public website should provide:
+
+- Company introduction.
+- About Thar Air Access.
+- Services and business model.
+- Charter travel information.
+- Institutional charter inquiry submission.
+- Passenger interest registration.
+- Event and group travel interest registration.
+- Frequently asked questions.
+- Contact information.
+- WhatsApp and telephone support.
+- Privacy policy.
+- Terms and conditions.
+- Important aviation and booking disclaimers.
+
+The public website must distinguish between registering interest and making a confirmed reservation.
+
+Until the necessary regulatory and business approvals are obtained, the public website must not advertise an unapproved scheduled timetable, accept unrestricted public ticket purchases, or promise unconfirmed flight dates and fares.
+
+### 5.2 Administrative Management Portal
+
+The administrative portal should manage:
+
+- Dashboard and business overview.
+- Institutional clients.
+- Charter inquiries.
+- Aircraft operator records.
+- Airline quotations.
+- Charter comparison.
+- Flight opportunities.
+- Passenger interest registrations.
+- Passenger groups.
+- Reservations, where permitted.
+- Payment tracking.
+- Refund and rollover requests.
+- Passenger manifests.
+- Ground transportation.
+- Customer support.
+- Notifications.
+- Demand analytics.
+- Financial and operational reports.
+- User management.
+- System configuration.
+- Audit logs.
+
+Describe the relationship between the public website and administrative portal.
+
+## 6. Stakeholders and User Roles
+
+Identify stakeholders and define their responsibilities.
+
+At minimum, consider:
+
+1. Super Administrator.
+2. Company Administrator.
+3. Operations Manager.
+4. Charter Coordinator.
+5. Airline / Aircraft Operator Representative.
+6. Institutional Client Representative.
+7. Finance Manager.
+8. Passenger / Interested Traveler.
+9. Ground Transportation Coordinator.
+10. Customer Support Representative.
+
+For each role, specify:
+
+- Responsibilities.
+- Permitted operations.
+- Accessible information.
+- Restricted information.
+- Relevant system modules.
+
+Important: An airline representative must not automatically receive access to all company or passenger information.
+
+External operator access should be optional and configurable. The initial system may allow internal staff to manage operator communications manually.
+
+## 7. Functional Requirements
+
+Develop detailed functional requirements with unique identifiers.
+
+Use the following naming convention:
+
+- FR-AUTH: Authentication.
+- FR-ORG: Institutional management.
+- FR-OP: Aircraft operator management.
+- FR-CH: Charter management.
+- FR-QUO: Quotation management.
+- FR-PAX: Passenger management.
+- FR-RES: Reservations.
+- FR-PAY: Payment management.
+- FR-MAN: Manifest management.
+- FR-GND: Ground transportation.
+- FR-COM: Communication.
+- FR-REP: Reporting.
+- FR-SEC: Security and administration.
+
+### 7.1 Authentication and Authorization
+
+Specify:
+
+- Secure administrator login.
+- Role-based access control.
+- Password management.
+- Password reset.
+- Session management.
+- Optional multi-factor authentication.
+- Account activation and deactivation.
+- Login activity records.
+
+### 7.2 Institutional Client Management
+
+The system should allow administrators to:
+
+- Register organizations.
+- Maintain organization profiles.
+- Record organization representatives.
+- Store contact details.
+- Record institutional travel requirements.
+- Track previous charter inquiries.
+- Track organizational agreements.
+- Categorize clients, such as energy companies, NGOs, hospitals, educational institutions, and corporate organizations.
+
+### 7.3 Aircraft Operator Management
+
+Provide functionality to maintain operator profiles, including:
+
+- Company name.
+- Contact information.
+- Available aircraft information.
+- Aircraft type and seating capacity.
+- Operating capabilities.
+- Relevant certifications and permit information.
+- Service routes.
+- Charter quotation history.
+- Contract records.
+- Operator status.
+
+Distinguish between operator-provided information and independently verified information.
+
+Do not assume that operators have live inventory or API integrations.
+
+### 7.4 Charter Inquiry Management
+
+Institutional clients should be able to submit charter inquiries containing:
+
+- Organization details.
+- Requested departure location.
+- Destination.
+- Preferred travel date or date window.
+- One-way or return journey.
+- Estimated passenger count.
+- Passenger category.
+- Baggage requirements.
+- Special assistance requirements.
+- Additional information.
+- Contact person.
+
+The administrative team should be able to review, approve, reject, update, and track inquiries.
+
+### 7.5 Airline Quotation and Comparison
+
+This is a core business module.
+
+Design a system that enables administrators to:
+
+- Send quotation requests to multiple operators.
+- Record received quotations.
+- Compare aircraft options.
+- Compare seating capacity.
+- Compare charter prices.
+- Compare availability and proposed schedules.
+- Record included and excluded services.
+- Record quotation validity.
+- Record cancellation conditions.
+- Record payment terms.
+- Attach quotation documents.
+- Select a preferred operator.
+- Maintain negotiation history.
+
+Include a structured quotation comparison interface.
+
+Do not automatically select an operator based only on price. Allow authorized staff to consider aircraft suitability, capacity, availability, operational requirements, and commercial conditions.
+
+### 7.6 Charter and Flight Opportunity Management
+
+Support the creation of internal flight opportunities.
+
+Each opportunity should contain:
+
+- Unique reference number.
+- Selected operator, where known.
+- Departure airport.
+- Destination airport.
+- Proposed departure date.
+- Proposed return date.
+- Aircraft information.
+- Passenger capacity.
+- Estimated charter cost.
+- Airport and handling costs.
+- Administrative expenses.
+- Expected facilitation fee.
+- Minimum required passenger count.
+- Break-even passenger count.
+- Current interest count.
+- Current confirmed passenger count.
+- Flight status.
+
+Implement configurable statuses such as:
+
+Draft, Inquiry, Quotation Requested, Under Negotiation, Proposed, Demand Collection, Awaiting Confirmation, Confirmed, Cancelled, Completed.
+
+Do not present a proposed flight as an officially scheduled or confirmed flight.
+
+### 7.7 Passenger Interest Registration
+
+Allow interested travelers to register without payment during the initial phase.
+
+Collect only appropriate information, such as:
+
+- Full name.
+- Phone number.
+- Preferred route.
+- Travel purpose.
+- Preferred travel period.
+- Number of travelers.
+- Institution, if applicable.
+
+CNIC information should be collected only when justified by an approved operational or regulatory requirement.
+
+The system should support:
+
+- Interest registration.
+- Verification of contact details.
+- Duplicate detection.
+- Registration confirmation.
+- Interest-list management.
+- Passenger demand categorization.
+- Consent and privacy records.
+
+### 7.8 Passenger Group Management
+
+Allow administrators to:
+
+- Create passenger groups.
+- Assign interested passengers to a group.
+- Group passengers by institution or event.
+- Manage one-way and return travel requirements.
+- Track group capacity.
+- Identify unconfirmed passengers.
+- Manage sponsored community seats.
+- Track group readiness.
+
+### 7.9 Reservation Management
+
+Design a reservation workflow that can operate in different legally approved business arrangements.
+
+Support configurable modes:
+
+**Mode A: Institutional Charter**
+
+An institution contracts or pays the airline directly, while Thar Air Access provides coordination services.
+
+**Mode B: Licensed Agency Partnership**
+
+A licensed travel agency partner manages bookings and payments under a written agreement.
+
+**Mode C: Approved Company Booking Arrangement**
+
+Enabled only after the required legal and regulatory clearance.
+
+The system must not activate payment collection or public ticket sales merely because the feature has been developed.
+
+### 7.10 Pricing and Financial Management
+
+Implement configurable pricing calculations.
+
+Use the business model:
+
+Fare per seat = (Aircraft charter cost + airport and handling costs + administrative costs) / applicable seats sold + disclosed facilitation fee.
+
+Support:
+
+- Estimated charter cost.
+- Actual charter cost.
+- Passenger count.
+- Fare per passenger.
+- Full-fare category.
+- Community fare category.
+- Sponsored seats.
+- Facilitation fee.
+- Discounts, where authorized.
+- Refund calculations.
+- Rollover calculations.
+- Break-even analysis.
+- Profit and loss estimates.
+
+Clearly distinguish estimated financial figures from confirmed quotations.
+
+The PKR figures in the design note are illustrative and must never become default commercial prices without approval.
+
+### 7.11 Payment Management
+
+Support payment tracking according to the legally approved business model.
+
+Include:
+
+- Payment status.
+- Payment reference.
+- Amount due.
+- Amount received.
+- Payment date.
+- Payment method.
+- Refund status.
+- Transaction history.
+- Reconciliation records.
+
+Payment statuses may include:
+
+Pending, Awaiting Payment, Partially Paid, Paid, Refunded, Partially Refunded, and Rolled Over.
+
+Do not assume a particular payment gateway.
+
+Provide an architecture that can later integrate approved Pakistani payment providers.
+
+### 7.12 Passenger Manifest Management
+
+Allow authorized personnel to:
+
+- Generate passenger manifests.
+- Review passenger details.
+- Validate required information.
+- Export approved manifest formats.
+- Maintain manifest versions.
+- Record submission status.
+- Record submission timestamps.
+- Track corrections.
+
+The design note specifies submitting passenger lists to the relevant operator, airport, and ASF 72 hours before departure.
+
+Implement this as a configurable operational deadline, subject to confirmation with the relevant authorities and operator.
+
+Restrict manifest access to authorized personnel.
+
+### 7.13 Ground Transportation Management
+
+Support:
+
+- Airport shuttle arrangements.
+- Passenger pickup locations.
+- Vehicle information.
+- Driver details.
+- Passenger assignments.
+- Pickup schedules.
+- Transfer status.
+- Ground transportation expenses.
+
+Initially support transfers involving Mithi, Chachro, Nagarparkar, and Mai Bakhtawar Airport, Islamkot.
+
+### 7.14 Notifications and Customer Support
+
+Provide:
+
+- Email notifications.
+- SMS integration readiness.
+- WhatsApp communication integration readiness.
+- In-system notifications.
+- Booking and payment notifications where enabled.
+- Flight status notifications.
+- Cancellation notifications.
+- Refund updates.
+- Customer support records.
+
+Customer communication should support Sindhi, Urdu, and Dhatki, with English available for institutional and administrative use.
+
+Do not assume that WhatsApp Business API access already exists.
+
+### 7.15 Demand Analytics and Reporting
+
+Generate reports covering:
+
+- Total registered interests.
+- Passenger demand by route.
+- Demand by travel purpose.
+- Institutional inquiries.
+- Demand by month.
+- Preferred travel periods.
+- Passenger conversion rates.
+- Passenger group sizes.
+- Willingness-to-pay survey information.
+- Quotation comparisons.
+- Actual charter costs.
+- Break-even analysis.
+- Revenue and expenses.
+- Flight completion records.
+- Cancellation and refund statistics.
+
+Provide downloadable CSV and PDF reports where appropriate.
+
+The long-term objective is to produce credible passenger-demand evidence for airlines, CAA, PAA, and the Government of Sindh.
+
+---
+
+## 8. Business Rules and Operational Constraints
+
+Translate the following business rules into explicit system requirements.
+
+1. The company does not operate aircraft.
+2. The licensed airline remains responsible for flight operations and aviation safety.
+3. No fixed timetable should be published at launch.
+4. Initial operations focus on closed institutional groups.
+5. The initial pilot is daytime-only, subject to airport readiness.
+6. Flight opportunities are demand-triggered.
+7. The smallest suitable aircraft should be considered.
+8. The design note specifies at least five days of lead time between demand confirmation and flight.
+9. Return-flight arrangements must be considered.
+10. Refund or rollover arrangements apply when minimum demand is not achieved, subject to agreed terms.
+11. Flight dates and fares must not be promised before operator confirmation.
+12. The system must clearly identify the actual operating airline.
+13. Public ticket sales must remain disabled until legally cleared.
+14. Payment collection must follow the approved contractual arrangement.
+15. Passenger data must be collected and retained securely.
+16. Passenger manifests must be handled through controlled access.
+17. The system must maintain a record of important administrative actions.
+
+Where a business rule depends on an unverified regulatory or operational assumption, identify it as requiring confirmation.
+
+---
+
+## 9. Non-Functional Requirements
+
+Specify measurable non-functional requirements.
+
+Include:
+
+- Performance.
+- Scalability.
+- Availability.
+- Reliability.
+- Security.
+- Maintainability.
+- Usability.
+- Accessibility.
+- Compatibility.
+- Localization.
+- Data integrity.
+- Backup and recovery.
+- Logging and monitoring.
+
+Set reasonable proposed targets and explicitly label them as design recommendations rather than existing business commitments.
+
+The website should be mobile-first because many potential passengers in Tharparkar may access it through smartphones and relatively limited internet connections.
+
+Optimize:
+
+- Page loading.
+- Image sizes.
+- Network requests.
+- Mobile layouts.
+- Low-bandwidth performance.
+- Simple forms.
+
+Include secure handling of CNIC information, phone numbers, payment records, and passenger manifests.
+
+---
+
+## 10. Use Cases and Process Workflows
+
+Prepare detailed use cases with:
+
+- Use case ID.
+- Use case name.
+- Actors.
+- Preconditions.
+- Main flow.
+- Alternative flows.
+- Exception scenarios.
+- Postconditions.
+
+At minimum, include:
+
+1. Register passenger interest.
+2. Submit institutional charter inquiry.
+3. Review charter inquiry.
+4. Request operator quotations.
+5. Compare charter quotations.
+6. Select a preferred operator.
+7. Create a proposed flight opportunity.
+8. Evaluate passenger demand.
+9. Confirm a charter opportunity.
+10. Manage passenger groups.
+11. Process authorized reservations.
+12. Track payments.
+13. Generate passenger manifests.
+14. Arrange ground transfers.
+15. Cancel a flight.
+16. Process refunds or rollover.
+17. Generate demand reports.
+
+Include complete end-to-end workflows.
+
+---
+
+# PART B: SOFTWARE DESIGN SPECIFICATION (SDS)
+
+Prepare an SDS following recognized software architecture and IEEE-style design documentation principles.
+
+The SDS must provide sufficient technical detail for an actual development team to implement the system.
+
+## 11. Recommended Technology Architecture
+
+Evaluate and recommend a suitable technology stack.
+
+Consider the following as candidate technologies rather than mandatory selections:
+
+**Frontend:**
+- React.js.
+- TypeScript.
+- Vite.
+- Tailwind CSS.
+- Shadcn/UI.
+
+**Backend:**
+- Node.js.
+- Express.js.
+- TypeScript.
+- REST API architecture.
+
+**Database:**
+- PostgreSQL or MongoDB.
+
+**Authentication:**
+- Secure session-based authentication or JWT, with a clearly justified choice.
+- Role-based access control.
+
+**Infrastructure:**
+- Vercel or an equivalent frontend hosting service.
+- Render, Railway, or a suitable backend hosting provider.
+- Managed PostgreSQL or another suitable managed database.
+- Secure document storage.
+
+Compare the database options based on:
+
+- Relational business data.
+- Passenger relationships.
+- Financial transactions.
+- Charter quotations.
+- Manifest records.
+- Reporting requirements.
+- Data consistency.
+
+Select one recommended stack and explain why it suits this project.
+
+Avoid unnecessary microservices or overly complex infrastructure for the initial business stage.
+
+Prefer a modular monolithic architecture that can evolve as the business grows.
+
+## 12. System Architecture
+
+Describe the complete system architecture.
+
+Include:
+
+- Public frontend.
+- Administrative frontend.
+- Backend API.
+- Authentication and authorization.
+- Business logic modules.
+- Database.
+- Document storage.
+- Notification services.
+- Optional external integrations.
+
+Provide an architecture diagram using Mermaid.
+
+Clearly distinguish internal company workflows from external airline and airport operations.
+
+Do not imply that an airline, airport, CAA, PAA, ASF, or payment provider has an existing technical integration unless the source document establishes it.
+
+## 13. Database Design
+
+Prepare a comprehensive database design.
+
+Identify entities, attributes, relationships, constraints, and indexes.
+
+Consider these entities:
+
+- Users.
+- Roles.
+- Permissions.
+- Organizations.
+- OrganizationContacts.
+- AircraftOperators.
+- Aircraft.
+- OperatorDocuments.
+- CharterInquiries.
+- CharterRequests.
+- OperatorQuotations.
+- QuotationItems.
+- FlightOpportunities.
+- Airports.
+- Routes.
+- Passengers.
+- PassengerInterests.
+- PassengerGroups.
+- Reservations.
+- Payments.
+- Refunds.
+- PassengerManifests.
+- ManifestPassengers.
+- GroundTransfers.
+- Vehicles.
+- Drivers.
+- Notifications.
+- SupportTickets.
+- Documents.
+- AuditLogs.
+- SystemSettings.
+
+Adjust the entities according to the selected database and avoid unnecessary duplication.
+
+Provide:
+
+1. Entity descriptions.
+2. Important attributes.
+3. Primary keys.
+4. Foreign keys.
+5. Relationships.
+6. Unique constraints.
+7. Indexing strategy.
+8. Data validation rules.
+9. Data retention and deletion considerations.
+
+Include a Mermaid Entity Relationship Diagram.
+
+Pay special attention to financial consistency, passenger identity records, quotation history, and manifest versioning.
+
+## 14. API Design
+
+Design REST API endpoints.
+
+Group endpoints by module.
+
+For each endpoint specify:
+
+- HTTP method.
+- Endpoint URL.
+- Purpose.
+- Required role.
+- Request structure.
+- Response structure.
+- Validation rules.
+- Error responses.
+
+Provide examples for important endpoints.
+
+For example:
+
+- POST /api/v1/interest
+- POST /api/v1/charter-inquiries
+- GET /api/v1/organizations
+- GET /api/v1/operators
+- POST /api/v1/quotations
+- GET /api/v1/quotations/compare
+- POST /api/v1/flights
+- GET /api/v1/flights
+- POST /api/v1/passengers
+- POST /api/v1/groups
+- POST /api/v1/reservations
+- GET /api/v1/manifests
+- POST /api/v1/payments
+- GET /api/v1/reports/demand
+
+These are illustrative endpoints. Refine them based on the final architecture.
+
+Include:
+
+- Authentication.
+- Authorization.
+- Pagination.
+- Filtering.
+- Sorting.
+- Validation.
+- Standard error responses.
+- Rate limiting.
+- API versioning.
+
+## 15. UI/UX Design Specification
+
+Design a professional aviation-oriented visual experience.
+
+The platform should communicate:
+
+- Trust.
+- Reliability.
+- Professionalism.
+- Transparency.
+- Accessibility.
+- Regional connectivity.
+
+Avoid generic AI-generated website aesthetics and unnecessary decorative elements.
+
+### Public Website Pages
+
+Design and describe:
+
+1. Home.
+2. About Us.
+3. Our Services.
+4. Institutional Charter Services.
+5. Group and Event Travel.
+6. How It Works.
+7. Register Your Interest.
+8. Submit Charter Inquiry.
+9. Frequently Asked Questions.
+10. Contact Us.
+11. Privacy Policy.
+12. Terms and Conditions.
+
+### Administrative Dashboard
+
+Design:
+
+1. Dashboard Overview.
+2. Charter Inquiry Management.
+3. Institutional Clients.
+4. Aircraft Operators.
+5. Aircraft Information.
+6. Quotation Management.
+7. Quotation Comparison.
+8. Flight Opportunities.
+9. Passenger Management.
+10. Passenger Groups.
+11. Reservations.
+12. Payments and Refunds.
+13. Passenger Manifests.
+14. Ground Transportation.
+15. Reports and Analytics.
+16. User and Role Management.
+17. Settings and Audit Logs.
+
+For every major screen, explain:
+
+- Purpose.
+- Layout.
+- Main components.
+- Actions.
+- Tables and filters.
+- Forms.
+- Status indicators.
+- Empty states.
+- Error states.
+- Mobile responsiveness.
+
+Use a modern, clean, responsive interface.
+
+Include accessibility considerations and multilingual support.
+
+---
+
+## 16. Security and Data Protection Architecture
+
+Develop a security model covering:
+
+- Role-based access control.
+- Secure password hashing.
+- Authentication.
+- Session protection.
+- API security.
+- Input validation.
+- SQL injection prevention.
+- Cross-site scripting prevention.
+- CSRF protection where applicable.
+- Rate limiting.
+- Secure document uploads.
+- Encryption in transit.
+- Sensitive data encryption at rest.
+- Secure backups.
+- Audit trails.
+- Data retention.
+- Privacy consent.
+- Unauthorized access prevention.
+
+CNIC information, passenger identities, payment details, and manifests are sensitive business data.
+
+Apply data minimization: do not collect CNIC details during simple interest registration unless necessary and approved.
+
+Define who can view, modify, export, and delete sensitive records.
+
+Never store payment card credentials directly.
+
+Do not assume that the company has obtained any government identity-verification API access.
+
+---
+
+## 17. Flight and Charter Management Logic
+
+Provide detailed technical logic for the core charter workflow.
+
+Explain how the platform will:
+
+1. Receive an institutional charter inquiry.
+2. Validate the inquiry.
+3. Send or record requests for quotations from operators.
+4. Store multiple operator proposals.
+5. Compare aircraft capacity, pricing, and conditions.
+6. Estimate the total charter cost.
+7. Calculate the required passenger count.
+8. Record passenger interest.
+9. Evaluate whether the opportunity is commercially viable.
+10. Obtain authorized confirmation.
+11. Manage reservations according to the approved business model.
+12. Track payments.
+13. Prepare passenger manifests.
+14. Coordinate ground transport.
+15. Record completion or cancellation.
+
+Include pseudocode for:
+
+- Charter cost calculation.
+- Fare estimation.
+- Break-even calculation.
+- Passenger capacity validation.
+- Flight readiness validation.
+- Refund and rollover calculation.
+
+Make sure calculations are transparent and configurable.
+
+Do not assume that a flight is commercially or operationally approved just because the software's break-even condition has been satisfied.
+
+---
+
+## 18. State Management and Workflow Diagrams
+
+Prepare Mermaid diagrams for:
+
+- Overall system architecture.
+- Institutional charter inquiry.
+- Operator quotation and comparison.
+- Passenger interest registration.
+- Flight opportunity lifecycle.
+- Reservation lifecycle.
+- Payment lifecycle.
+- Passenger manifest preparation.
+- Cancellation and refund process.
+
+Clearly distinguish proposed, confirmed, cancelled, and completed states.
+
+Include exception scenarios such as:
+
+- Insufficient passenger demand.
+- Operator rejection.
+- Aircraft unavailability.
+- Failed payments.
+- Passenger cancellation.
+- Weather-related disruption.
+- Airport operational limitations.
+- Delayed confirmation.
+
+---
+
+## 19. External Integrations
+
+Design an integration-ready architecture for:
+
+- WhatsApp Business.
+- SMS providers.
+- Email services.
+- Pakistani payment gateways.
+- Maps and location services.
+- Cloud document storage.
+- Analytics.
+
+Treat integrations as optional until the required accounts, approvals, credentials, and APIs are available.
+
+For airlines and aircraft operators, initially support manual quotation submission, email communication, document uploads, and internal record management.
+
+Future APIs may be considered if operators provide suitable integration capabilities.
+
+---
+
+## 20. Deployment and Maintenance Architecture
+
+Describe:
+
+- Development environment.
+- Testing environment.
+- Production environment.
+- Environment variables.
+- Database configuration.
+- Hosting.
+- Domain and SSL configuration.
+- CI/CD.
+- Error monitoring.
+- Logging.
+- Database backups.
+- Disaster recovery.
+- Software maintenance.
+- Future scalability.
+
+Provide a suggested project folder structure for the selected stack.
+
+---
+
+# PART C: DEVELOPMENT PLANNING
+
+## 21. Implementation Phases
+
+Divide implementation into practical phases.
+
+### Phase 1: MVP – Business Website
+
+- Responsive public website.
+- Company information.
+- Services.
+- Institutional charter inquiry.
+- Passenger interest registration.
+- Contact and support.
+- Basic administration.
+
+### Phase 2: Charter Management
+
+- Institutional management.
+- Operator management.
+- Aircraft records.
+- Charter inquiry management.
+- Quotation management.
+- Quotation comparison.
+- Flight opportunity management.
+
+### Phase 3: Passenger and Operational Management
+
+- Passenger groups.
+- Approved reservations.
+- Payment tracking.
+- Passenger manifests.
+- Ground transportation.
+- Notifications.
+
+### Phase 4: Business Intelligence
+
+- Demand analytics.
+- Financial reports.
+- Break-even analysis.
+- Institutional demand reports.
+- Operator performance reports.
+
+### Phase 5: Future Expansion
+
+- Approved online payment integrations.
+- External operator portals.
+- Advanced charter comparison.
+- Additional regional routes.
+- Tourism and group travel services.
+- Advanced demand forecasting.
+
+For each phase, specify:
+
+- Deliverables.
+- Dependencies.
+- Technical requirements.
+- Acceptance criteria.
+- Risks.
+
+Do not make future-phase functionality a mandatory requirement of the first MVP.
+
+## 22. Testing Strategy
+
+Specify:
+
+- Unit testing.
+- Integration testing.
+- API testing.
+- UI testing.
+- Security testing.
+- Performance testing.
+- Database testing.
+- User acceptance testing.
+
+Include test cases for:
+
+- Unauthorized administrator access.
+- Duplicate passenger registration.
+- Invalid passenger information.
+- Quotation comparison.
+- Passenger capacity exceeding aircraft capacity.
+- Insufficient demand.
+- Failed payment.
+- Incorrect refund calculation.
+- Manifest generation.
+- Unauthorized manifest access.
+- Cancelled flight notifications.
+
+Provide expected results for each important test case.
+
+## 23. Requirements Traceability Matrix
+
+Create a Requirements Traceability Matrix linking:
+
+- Business objectives.
+- Functional requirements.
+- Software modules.
+- Database entities.
+- API endpoints.
+- UI screens.
+- Test cases.
+
+Ensure every important business requirement is represented in the design and testing documents.
+
+---
+
+# PART D: IMPORTANT BUSINESS AND REGULATORY SAFEGUARDS
+
+## 24. Preserve All Unverified Assumptions
+
+The supplied design note explicitly identifies certain matters as unverified.
+
+Maintain a dedicated section in both documents for these items.
+
+In particular, do not treat the following as confirmed:
+
+1. Whether a non-airline charterer may resell seats to registered groups.
+2. Whether the proposed arrangement requires a travel agency or other licence.
+3. Whether public ticket sales are permitted.
+4. Whether the proposed company structure is approved by SECP.
+5. Whether Islamkot Airport supports night operations.
+6. Airport operating hours and rescue/fire capabilities.
+7. ASF arrangements and airport charges.
+8. Current aircraft availability and permits of proposed operators.
+9. Actual charter costs.
+10. Passenger demand and willingness to pay.
+11. Applicable taxes.
+12. Availability of reduced airport charges for a development pilot.
+
+For every uncertain item, identify:
+
+- Description.
+- Current status.
+- Business impact.
+- Required verification.
+- Responsible stakeholder.
+
+Clearly distinguish:
+
+- Confirmed business decisions.
+- Proposed business arrangements.
+- Technical recommendations.
+- Unverified assumptions.
+- Future possibilities.
+
+Do not provide legal opinions or present regulatory assumptions as established law.
+
+Recommend review by appropriate Pakistani aviation, corporate, and tourism licensing professionals.
+
+---
+
+# PART E: DOCUMENT QUALITY AND FINAL DELIVERABLES
+
+## 25. Documentation Standards
+
+Both documents must be:
+
+- Professionally written.
+- Technically detailed.
+- Consistent with one another.
+- Properly numbered.
+- Structured with clear headings.
+- Free of unnecessary repetition.
+- Understandable to developers and non-technical stakeholders.
+- Suitable for academic, business, and professional technical review.
+
+Use requirement identifiers consistently.
+
+Include tables wherever they improve clarity.
+
+Use Mermaid diagrams for system architecture, ERD, workflows, and state diagrams.
+
+Do not create decorative diagrams that lack technical meaning.
+
+## 26. Required Final Deliverables
+
+Generate the following two separate, complete documents.
+
+**Document 1: Software Requirements Specification (SRS)**
+
+Suggested filename: `Thar_Air_Access_SRS.pdf`
+
+It must explain WHAT the system needs to do, WHO will use it, WHY the requirements exist, and WHAT conditions the software must satisfy.
+
+**Document 2: Software Design Specification (SDS)**
+
+Suggested filename: `Thar_Air_Access_SDS.pdf`
+
+It must explain HOW the system will be architected, implemented, structured, secured, integrated, tested, and deployed.
+
+Both documents should have:
+
+- Professional title page.
+- Project name and version.
+- Document status.
+- Date.
+- Table of contents.
+- Revision history.
+- Detailed chapters.
+- Tables and diagrams.
+- Glossary.
+- References.
+- Appendices where necessary.
+
+Use professional formatting suitable for sharing with developers, technical consultants, potential institutional partners, and business advisors.
+
+## 27. Final Instructions
+
+Before writing either document:
+
+1. Read and analyze the complete supplied Design Note.
+2. Extract the business model, stakeholder requirements, processes, operational constraints, and regulatory uncertainties.
+3. Identify any missing technical information.
+4. Make reasonable technical recommendations without changing the underlying business model.
+5. Ensure that the SRS and SDS describe the same system.
+6. Check that no feature contradicts the company's intended role as a charterer and organizer rather than an airline.
+
+If a critical detail is missing, document it as an open question instead of inventing an answer.
+
+Do not generate an ordinary airline reservation website.
+
+Do not design a generic travel agency website.
+
+Design a professional, scalable **Aviation Charter Aggregation and Group Travel Management Platform**, with an initial focus on institutional charter operations between Tharparkar and Karachi.
+
+The final output should be sufficiently detailed that a professional full-stack development team can use the SRS to understand the requirements and the SDS to begin implementation without having to reconstruct the business model from scratch.
+
+**Priority: Business accuracy → Regulatory awareness → Functional completeness → Technical clarity → Security → Scalability → User experience.**
